@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Digital Word-of-Mouth Shapes Reward-Related Curiosity</title>
+    <meta name="description" content="Learn how digital word-of-mouth influences reward-related curiosity and why users search online after hearing about unclear reward claims.">
+    <link rel="canonical" href="https://digital-word-of-mouth-study.com/curiosity/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://digital-word-of-mouth-study.com/curiosity/">
+    <meta property="og:title" content="How Digital Word-of-Mouth Shapes Reward-Related Curiosity">
+    <meta property="og:description" content="Learn how digital word-of-mouth influences reward-related curiosity and why users search online after hearing about unclear reward claims.">
+    <meta property="og:image" content="https://digital-word-of-mouth-study.com/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://digital-word-of-mouth-study.com/curiosity/">
+    <meta property="twitter:title" content="How Digital Word-of-Mouth Shapes Reward-Related Curiosity">
+    <meta property="twitter:description" content="Learn how digital word-of-mouth influences reward-related curiosity and why users search online after hearing about unclear reward claims.">
+    <meta property="twitter:image" content="https://digital-word-of-mouth-study.com/twitter-image.jpg">
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How Digital Word-of-Mouth Shapes Reward-Related Curiosity",
+        "description": "Learn how digital word-of-mouth influences reward-related curiosity and why users search online after hearing about unclear reward claims.",
+        "author": {
+            "@type": "Organization",
+            "name": "Digital Communication Research"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Digital Communication Research",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://digital-word-of-mouth-study.com/logo.png"
+            }
+        },
+        "datePublished": "2025-12-24",
+        "dateModified": "2025-12-24",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://digital-word-of-mouth-study.com/curiosity/"
+        }
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .chat-interface {
+            position: relative;
+            min-height: 100vh;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="chatPattern" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/><path d="M5,5 Q10,2 15,5 Q12,10 15,15 Q10,18 5,15 Q8,10 5,5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23chatPattern)"/></svg>');
+        }
+
+        .floating-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .message-stream {
+            padding-top: 100px;
+            padding-bottom: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .chat-bubble {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            animation: bubble-appear 0.6s ease-out;
+            max-width: 80%;
+        }
+
+        @keyframes bubble-appear {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chat-bubble.left {
+            margin-left: 0;
+            margin-right: auto;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .chat-bubble.right {
+            margin-left: auto;
+            margin-right: 0;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .chat-bubble.center {
+            margin-left: auto;
+            margin-right: auto;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #333;
+            text-align: center;
+        }
+
+        .bubble-header {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bubble-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .chat-bubble p {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .chat-bubble p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-flow {
+            position: relative;
+            margin: 4rem 0;
+        }
+
+        .flow-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            transform: translateX(-50%);
+            opacity: 0.3;
+        }
+
+        .flow-node {
+            position: relative;
+            z-index: 2;
+            background: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            margin: 3rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            animation: node-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes node-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .conversation-thread {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .thread-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mini-bubble {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            max-width: 70%;
+            font-size: 0.9rem;
+            color: #333;
+            position: relative;
+            animation: mini-slide 0.4s ease-out;
+        }
+
+        @keyframes mini-slide {
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .mini-bubble.user-a {
+            align-self: flex-start;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .mini-bubble.user-b {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .mini-bubble.user-c {
+            align-self: center;
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            text-align: center;
+        }
+
+        .search-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .search-link:hover {
+            color: #764ba2;
+            border-bottom-color: #764ba2;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .viral-spread {
+            position: relative;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            width: 300px;
+            height: 300px;
+            margin: 4rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .viral-center {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .viral-ring {
+            position: absolute;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: viral-expand 3s ease-out infinite;
+        }
+
+        .viral-ring:nth-child(1) { animation-delay: 0s; }
+        .viral-ring:nth-child(2) { animation-delay: 1s; }
+        .viral-ring:nth-child(3) { animation-delay: 2s; }
+
+        @keyframes viral-expand {
+            0% {
+                width: 100px;
+                height: 100px;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+
+        .conclusion-chat {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 30px;
+            padding: 4rem;
+            margin: 4rem auto;
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-chat::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            animation: slide-pattern 20s linear infinite;
+        }
+
+        @keyframes slide-pattern {
+            0% { transform: translateX(-50px) translateY(-50px); }
+            100% { transform: translateX(50px) translateY(50px); }
+        }
+
+        .conclusion-chat h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .conclusion-chat p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        .chat-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .chat-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .chat-bubble {
+                max-width: 95%;
+                padding: 1.5rem;
+            }
+
+            .message-stream {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .viral-spread {
+                width: 200px;
+                height: 200px;
+            }
+
+            .viral-center {
+                width: 80px;
+                height: 80px;
+                font-size: 0.9rem;
+            }
+
+            .conclusion-chat {
+                padding: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-interface">
+        <div class="floating-header">
+            <div class="header-content">
+                <div class="chat-icon">💬</div>
+                <div class="header-title">Digital Word-of-Mouth & Curiosity</div>
+            </div>
+        </div>
+
+        <div class="message-stream">
+            <div class="chat-bubble center">
+                <div class="bubble-header">
+                    <div class="bubble-icon">📢</div>
+                    How Information Spreads
+                </div>
+                <p>In digital spaces, information often spreads more quickly through conversations than through official channels. When reward-related information appears in these conversations, curiosity is triggered even if details are limited.</p>
+            </div>
+
+            <div class="chat-bubble left">
+                <div class="bubble-header">
+                    <div class="bubble-icon">⚡</div>
+                    Information Travels Faster Through People Than Platforms
+                </div>
+                <p>In digital spaces, information often spreads more quickly through conversations than through official channels. Messages shared between friends, family, or community groups feel more immediate and relevant.</p>
+                <p>When reward-related information appears in these conversations, curiosity is triggered even if details are limited.</p>
+            </div>
+
+            <div class="chat-bubble right">
+                <div class="bubble-header">
+                    <div class="bubble-icon">🤝</div>
+                    Trust Is Transferred Through Familiar Contacts
+                </div>
+                <p>People naturally trust information that comes from someone they know. Even when the message itself lacks clarity, the fact that it was shared by a familiar contact makes users pause and consider it.</p>
+                <p>This transfer of trust encourages users to search for more information rather than ignore the message entirely.</p>
+            </div>
+
+            <div class="conversation-thread">
+                <div class="thread-messages">
+                    <div class="mini-bubble user-a">Hey, did you see this reward thing going around?</div>
+                    <div class="mini-bubble user-b">Yeah, someone forwarded it to me too</div>
+                    <div class="mini-bubble user-c">Same here! What's it about?</div>
+                    <div class="mini-bubble user-a">Not sure, but I keep seeing it mentioned</div>
+                    <div class="mini-bubble user-b">Maybe we should look it up?</div>
+                </div>
+            </div>
+
+            <div class="message-flow">
+                <div class="flow-line"></div>
+                <div class="flow-node">🔄</div>
+            </div>
+
+            <div class="chat-bubble left">
+                <div class="bubble-header">
+                    <div class="bubble-icon">🔁</div>
+                    Repetition Creates Perceived Importance
+                </div>
+                <p>Seeing the same reward-related message mentioned multiple times across different chats or platforms increases perceived significance. Repetition signals that the topic might be widely discussed, which pushes users to look it up and understand why it keeps appearing.</p>
+            </div>
+
+            <div class="viral-spread">
+                <div class="viral-ring"></div>
+                <div class="viral-ring"></div>
+                <div class="viral-ring"></div>
+                <div class="viral-center">VIRAL</div>
+            </div>
+
+            <div class="chat-bubble right">
+                <div class="bubble-header">
+                    <div class="bubble-icon">💭</div>
+                    Casual Mentions Spark Independent Searches
+                </div>
+                <p>Digital word-of-mouth does not always involve full explanations. Often, it consists of brief mentions or passing comments.</p>
+                <p>A user may decide to search after hearing <a href="https://jiolotteryofficial.com" class="search-link">jio lottery</a> referenced casually in a conversation, simply to understand what others are talking about.</p>
+            </div>
+
+            <div class="chat-bubble center">
+                <div class="bubble-header">
+                    <div class="bubble-icon">🔍</div>
+                    Searching as a Neutral Follow-Up
+                </div>
+                <p>Rather than asking questions in group chats, many users prefer to search privately. Searching allows them to explore the topic without influencing the conversation or revealing uncertainty.</p>
+                <p>This makes search engines a natural extension of digital word-of-mouth.</p>
+            </div>
+
+            <div class="chat-bubble left">
+                <div class="bubble-header">
+                    <div class="bubble-icon">👀</div>
+                    Curiosity Without Commitment
+                </div>
+                <p>Word-of-mouth-driven curiosity is usually passive. Users are not looking to engage or participate; they are looking to understand.</p>
+                <p>Informational content satisfies this curiosity by providing context without pushing action.</p>
+            </div>
+
+            <div class="chat-bubble right">
+                <div class="bubble-header">
+                    <div class="bubble-icon">🧠</div>
+                    A Reflection of Modern Information Behavior
+                </div>
+                <p>Digital word-of-mouth highlights how people now rely on a mix of social interaction and independent research. Conversations spark interest, and search completes the understanding.</p>
+                <p>This balance shows a more thoughtful approach to processing online information.</p>
+            </div>
+        </div>
+
+        <div class="conclusion-chat">
+            <h2>The Power of Digital Conversations</h2>
+            <p>Overall, digital word-of-mouth shapes reward-related curiosity by creating awareness without clarity. Users respond by searching, learning, and forming their own conclusions before taking any further step.</p>
+            <p>This behavior reflects the evolution of how we process information in connected digital environments.</p>
+            <a href="https://jiolotteryofficial.com" class="chat-button">Continue Research</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Digital Communication Research Institute. All rights reserved.</p>
+        <p>Studying the patterns of information flow in digital conversations.</p>
+    </footer>
+</body>
+</html>
